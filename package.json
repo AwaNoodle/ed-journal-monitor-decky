@@ -38,7 +38,7 @@
     "lint-staged": "^17.7.0",
     "rollup": "^4.70.2",
     "typescript": "6.0.3",
-    "typescript-eslint": "^8.59.1"
+    "typescript-eslint": "^8.76.0"
   },
   "dependencies": {
     "@decky/api": "^1.2.0",
