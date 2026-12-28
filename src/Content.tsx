@@ -456,24 +456,24 @@ const Content = (): JSX.Element => {
   const renderNextHop = (): JSX.Element => {
     const reasonText = edsmNextHop?.reason ? NEXT_HOP_REASON_TEXT[edsmNextHop.reason] : undefined;
     return (
-      <PanelSectionRow>
-        <div style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px", minHeight: "60px" }}>
-          <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>Next hop · EDSM</span>
-          {edsmNextHop && edsmNextHop.system !== null ? (
-            <>
-              <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
-                {edsmNextHop.system}
-              </span>
-              {edsmNextHop.verdict !== null && renderVerdictChip(edsmNextHop.verdict)}
-              {renderSystemValue(edsmNextHop)}
-              {renderScoopChip(edsmNextHop.scoopable)}
-            </>
-          ) : (
-            <span style={{ fontSize: "13px", opacity: 0.7 }}>
-              {reasonText ?? NEXT_HOP_REASON_TEXT.no_route}
+      // @decky/ui v5: PanelSectionRow forwards div props (style/ref), so rows
+      // take their layout style directly instead of a wrapper div.
+      <PanelSectionRow style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px", minHeight: "60px" }}>
+        <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>Next hop · EDSM</span>
+        {edsmNextHop && edsmNextHop.system !== null ? (
+          <>
+            <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
+              {edsmNextHop.system}
             </span>
-          )}
-        </div>
+            {edsmNextHop.verdict !== null && renderVerdictChip(edsmNextHop.verdict)}
+            {renderSystemValue(edsmNextHop)}
+            {renderScoopChip(edsmNextHop.scoopable)}
+          </>
+        ) : (
+          <span style={{ fontSize: "13px", opacity: 0.7 }}>
+            {reasonText ?? NEXT_HOP_REASON_TEXT.no_route}
+          </span>
+        )}
       </PanelSectionRow>
     );
   };
@@ -483,18 +483,16 @@ const Content = (): JSX.Element => {
     if (!nearestScoopable) return null;
     if (nearestScoopable.status === "ok") {
       return (
-        <PanelSectionRow>
-          <div style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px" }}>
-            <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>
-              Nearest scoopable star · EDSM
-            </span>
-            <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
-              {nearestScoopable.system}
-            </span>
-            <span style={{ fontSize: "12px", opacity: 0.8 }}>
-              {nearestScoopable.distance?.toFixed(2)} ly · {nearestScoopable.star_class}
-            </span>
-          </div>
+        <PanelSectionRow style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px" }}>
+          <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>
+            Nearest scoopable star · EDSM
+          </span>
+          <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
+            {nearestScoopable.system}
+          </span>
+          <span style={{ fontSize: "12px", opacity: 0.8 }}>
+            {nearestScoopable.distance?.toFixed(2)} ly · {nearestScoopable.star_class}
+          </span>
         </PanelSectionRow>
       );
     }
@@ -520,9 +518,7 @@ const Content = (): JSX.Element => {
   // auto-lookups are off, one activation turns them on and runs the search.
   const renderNearestScoopable = (): JSX.Element => (
     <>
-      <PanelSectionRow>
-        <div style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
-      </PanelSectionRow>
+      <PanelSectionRow style={{ borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
       <PanelSectionRow>
         <ButtonItem
           layout="below"
@@ -601,19 +597,15 @@ const Content = (): JSX.Element => {
   // block, and the on-demand nearest-scoopable action.
   const renderNavigation = (): JSX.Element => (
     <>
-      <PanelSectionRow>
-        <div style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px" }}>
-          <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>Current location</span>
-          <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
-            {sessionStats?.star_system || "Unknown"}
-          </span>
-          {edsmWorthScanning && renderVerdictChip(edsmWorthScanning.verdict)}
-          {renderSystemValue(edsmWorthScanning)}
-        </div>
+      <PanelSectionRow style={{ display: "flex", flexDirection: "column", width: "100%", gap: "4px" }}>
+        <span style={{ fontSize: "11px", opacity: 0.6, textTransform: "uppercase", letterSpacing: "0.5px" }}>Current location</span>
+        <span style={{ fontSize: "16px", fontWeight: "bold", overflowWrap: "anywhere" }}>
+          {sessionStats?.star_system || "Unknown"}
+        </span>
+        {edsmWorthScanning && renderVerdictChip(edsmWorthScanning.verdict)}
+        {renderSystemValue(edsmWorthScanning)}
       </PanelSectionRow>
-      <PanelSectionRow>
-        <div style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
-      </PanelSectionRow>
+      <PanelSectionRow style={{ borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
       {renderNextHop()}
       {renderNearestScoopable()}
     </>
@@ -629,13 +621,11 @@ const Content = (): JSX.Element => {
       );
     }
     return (
-      <PanelSectionRow>
-        <div style={{ display: "flex", flexWrap: "wrap", width: "100%" }}>
-          {renderCounter("Jumps", String(sessionStats.jumps))}
-          {renderCounter("Distance (ly)", sessionStats.distance_ly.toFixed(1))}
-          {renderCounter("Bodies Scanned", String(sessionStats.bodies_scanned))}
-          {renderCounter("First Discoveries", String(sessionStats.first_discoveries))}
-        </div>
+      <PanelSectionRow style={{ display: "flex", flexWrap: "wrap", width: "100%" }}>
+        {renderCounter("Jumps", String(sessionStats.jumps))}
+        {renderCounter("Distance (ly)", sessionStats.distance_ly.toFixed(1))}
+        {renderCounter("Bodies Scanned", String(sessionStats.bodies_scanned))}
+        {renderCounter("First Discoveries", String(sessionStats.first_discoveries))}
       </PanelSectionRow>
     );
   };
@@ -646,9 +636,7 @@ const Content = (): JSX.Element => {
   const renderDataFlow = (): JSX.Element => (
     <>
       {renderUploadTargets()}
-      <PanelSectionRow>
-        <div style={{ width: "100%", borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
-      </PanelSectionRow>
+      <PanelSectionRow style={{ borderTop: "1px solid rgba(255,255,255,0.1)", margin: "4px 0" }} />
       {recentActivity.length === 0 ? (
         <PanelSectionRow>
           <Field>No activity yet</Field>
@@ -754,11 +742,9 @@ const Content = (): JSX.Element => {
 
   const renderEdsmAccountGroup = (): JSX.Element => (
     <div style={{ paddingLeft: "12px" }}>
-      <PanelSectionRow>
-        <div style={{ width: "100%", fontSize: "12px", opacity: 0.8, textAlign: "justify" }}>
-          EDSM uploads your flight logs under your <strong>named EDSM identity</strong>,
-          unlike anonymous EDDN. It is off until you enter an API key.
-        </div>
+      <PanelSectionRow style={{ fontSize: "12px", opacity: 0.8, textAlign: "justify" }}>
+        EDSM uploads your flight logs under your <strong>named EDSM identity</strong>,
+        unlike anonymous EDDN. It is off until you enter an API key.
       </PanelSectionRow>
       <PanelSectionRow>
         <Field label="Status">
@@ -802,26 +788,20 @@ const Content = (): JSX.Element => {
         </ButtonItem>
       </PanelSectionRow>
       {edsmSaved && (
-        <PanelSectionRow>
-          <div style={{ width: "100%", fontSize: "12px", textAlign: "left" }}>
-            ✅ Saved
-          </div>
+        <PanelSectionRow style={{ fontSize: "12px", textAlign: "left" }}>
+          ✅ Saved
         </PanelSectionRow>
       )}
-      <PanelSectionRow>
-        <div style={{ width: "100%", fontSize: "12px", opacity: 0.7, textAlign: "left", overflowWrap: "anywhere" }}>
-          Generate your API key at {EDSM_API_KEY_URL}
-        </div>
+      <PanelSectionRow style={{ fontSize: "12px", opacity: 0.7, textAlign: "left", overflowWrap: "anywhere" }}>
+        Generate your API key at {EDSM_API_KEY_URL}
       </PanelSectionRow>
     </div>
   );
 
   const renderEdsmLookupsGroup = (): JSX.Element => (
     <div style={{ paddingLeft: "12px" }}>
-      <PanelSectionRow>
-        <div style={{ width: "100%", fontSize: "12px", opacity: 0.8, textAlign: "justify" }}>
-          Keyless, anonymous reads from EDSM's public data — independent of the EDSM account above.
-        </div>
+      <PanelSectionRow style={{ fontSize: "12px", opacity: 0.8, textAlign: "justify" }}>
+        Keyless, anonymous reads from EDSM's public data — independent of the EDSM account above.
       </PanelSectionRow>
       <PanelSectionRow>
         <ToggleField
