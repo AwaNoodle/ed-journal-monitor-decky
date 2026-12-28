@@ -1,0 +1,30 @@
+name: EDDN Schema Audit
+
+on:
+  schedule:
+    - cron: "17 6 * * 1"
+  workflow_dispatch:
+
+concurrency:
+  group: eddn-schema-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      issues: write
+
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+
+    steps:
+      - uses: actions/checkout@v7
+
+      # The script writes the report to the job summary and creates or updates
+      # one tracking issue only when schemas/ or docs/Developers.md changed.
+      # Reviewing and applying those changes remains a maintainer task.
+      - name: Check upstream EDDN schemas
+        run: bash scripts/check-eddn-schema-updates.sh --publish
