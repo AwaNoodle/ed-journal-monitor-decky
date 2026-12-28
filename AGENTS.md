@@ -4,6 +4,7 @@ Decky plugin that watches Elite Dangerous journal files and submits events to ED
 
 ## Stack and constraints
 - Frontend: TypeScript + React on `@decky/api` / `@decky/ui`, built with Rollup.
+- Keep TypeScript on 6.x until [typescript-eslint supports TS7 without requiring TypeScript 6 alongside it](https://github.com/typescript-eslint/typescript-eslint/issues/13496). Do not adopt the experimental dual-compiler `tsgo` setup; reassess when that upstream support lands.
 - Backend: Python 3.9+ (CI floor), asyncio, **stdlib only — no pip packages**.
 - On-device, Decky's PyInstaller-embedded Python 3.11 cannot find system CA certs. Every outbound HTTPS call must use `ssl_context.build_ssl_context()` (explicit CA cascade: env → certifi → system paths).
 - No root flag in `plugin.json`.
