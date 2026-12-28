@@ -585,7 +585,7 @@ const Content = (): JSX.Element => {
     }
     return (
       <>
-        {entries.map(([key, stats]: [string, TargetStats]): JSX.Element => (
+        {entries.map(([key, stats]): JSX.Element => (
           <PanelSectionRow key={key}>
             <Field label={formatTargetLabel(key)}>
               ✅ {stats.success_count} ❌ {stats.fail_count}
@@ -654,7 +654,7 @@ const Content = (): JSX.Element => {
           <Field>No activity yet</Field>
         </PanelSectionRow>
       ) : (
-        recentActivity.map((entry: ActivityEntry): JSX.Element => (
+        recentActivity.map((entry): JSX.Element => (
           <PanelSectionRow key={getActivityKey(entry)}>
             {entry.outcome === "success" ? (
               <div style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
